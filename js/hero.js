@@ -51,6 +51,7 @@
   var portrait = document.getElementById("portrait");
   if (portrait && MS.finePointer() && !MS.reducedMotion()) {
     var chips = MS.$$("[data-depth]", portrait);
+    var photo = MS.$(".portrait__frame img", portrait);
     var hero = document.getElementById("home");
     hero.addEventListener("pointermove", function (e) {
       var r = hero.getBoundingClientRect();
@@ -61,9 +62,14 @@
         c.style.setProperty("--px", (x * d).toFixed(1) + "px");
         c.style.setProperty("--py", (y * d).toFixed(1) + "px");
       });
+      // The photo moves the other way, so the frame feels like a window
+      photo.style.setProperty("--ix", (x * -16).toFixed(1) + "px");
+      photo.style.setProperty("--iy", (y * -12).toFixed(1) + "px");
     });
     hero.addEventListener("pointerleave", function () {
       chips.forEach(function (c) { c.style.setProperty("--px", "0px"); c.style.setProperty("--py", "0px"); });
+      photo.style.setProperty("--ix", "0px");
+      photo.style.setProperty("--iy", "0px");
     });
   }
 })();

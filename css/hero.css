@@ -182,11 +182,12 @@
 .portrait__frame img {
   object-fit: cover;
   object-position: 50% 20%;
-  transform: scale(1.02);
+  /* --ix/--iy are set by js/hero.js: the photo drifts inside its frame like a window */
+  transform: translate3d(var(--ix, 0px), var(--iy, 0px), 0) scale(1.08);
   transition: transform 1.2s var(--ease), filter 0.8s var(--ease);
 }
 .portrait:hover .portrait__frame { transform: translateY(-8px); box-shadow: 0 50px 110px -30px rgba(255, 111, 145, 0.6); }
-.portrait:hover .portrait__frame img { transform: scale(1.09); filter: saturate(1.15) contrast(1.05); }
+.portrait:hover .portrait__frame img { transform: translate3d(var(--ix, 0px), var(--iy, 0px), 0) scale(1.14); filter: saturate(1.15) contrast(1.05); }
 
 @keyframes spin-border { to { --spin: 360deg; } }
 
