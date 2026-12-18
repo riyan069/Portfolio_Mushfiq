@@ -12,7 +12,9 @@
     svg.setAttribute("height", H);
     svg.setAttribute("aria-hidden", "true");
     svg.innerHTML =
-      '<defs><linearGradient id="' + id + '" x1="0" x2="1" y1="0" y2="0">' +
+      // User-space units: a gradient sized to the path's own box draws nothing
+      // while the line is perfectly flat (its box has no height)
+      '<defs><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="0" x2="100" y1="0" y2="0">' +
       '<stop offset="0" stop-color="#8b6cff" stop-opacity="0"/>' +
       '<stop offset="0.2" stop-color="#8b6cff"/>' +
       '<stop offset="0.55" stop-color="#ff6f91"/>' +
@@ -24,9 +26,10 @@
     el.appendChild(svg);
     var path = svg.querySelector("path");
     var dot = svg.querySelector("circle");
+    var grad = svg.querySelector("linearGradient");
 
     var w = 0, cx = 0, cy = MID, vy = 0, held = false, tx = 0, ty = MID;
-    function size() { w = el.clientWidth; svg.setAttribute("viewBox", "0 0 " + w + " " + H); svg.setAttribute("width", w); cx = tx = w / 2; draw(); }
+    function size() { w = el.clientWidth; svg.setAttribute("viewBox", "0 0 " + w + " " + H); svg.setAttribute("width", w); grad.setAttribute("x2", w); cx = tx = w / 2; draw(); }
     function draw() {
       // Control point twice the offset, so the curve's peak meets the pointer
       path.setAttribute("d", "M0 " + MID + " Q" + cx.toFixed(1) + " " + (MID + (cy - MID) * 2).toFixed(1) + " " + w + " " + MID);
