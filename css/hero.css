@@ -288,3 +288,15 @@
   .portrait__chip--b { right: -18px; }
   .portrait__chip--c { left: 14%; }
 }
+
+/* Code trail canvas (drawn by js/codetrail.js) */
+.codetrail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+[data-theme="light"] .codetrail { mix-blend-mode: multiply; }
+.hero__inner { position: relative; z-index: 1; }
