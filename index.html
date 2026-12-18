@@ -16,6 +16,10 @@
         var saved = localStorage.getItem("ms-theme");
         var light = window.matchMedia("(prefers-color-scheme: light)").matches;
         document.documentElement.setAttribute("data-theme", saved || (light ? "light" : "dark"));
+        // The loader shows once per visit (see js/preloader.js)
+        if (!sessionStorage.getItem("ms-seen") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("preload");
+        }
       } catch (e) {}
       document.documentElement.classList.add("js");
     })();
@@ -38,8 +42,19 @@
   <link rel="stylesheet" href="css/journey.css">
   <link rel="stylesheet" href="css/contact.css">
   <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/preloader.css">
 </head>
 <body>
+  <!-- First-visit loader (css/preloader.css, js/preloader.js) -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__half loader__half--top"></div>
+    <div class="loader__half loader__half--bot"></div>
+    <div class="loader__inner">
+      <p class="loader__count"><span data-load>0</span></p>
+      <div class="loader__bar"><i></i></div>
+      <p class="loader__name">Golam Mushfiq Shihab</p>
+    </div>
+  </div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Top bar: logo, availability and theme switch -->
@@ -651,5 +666,6 @@
   <script src="js/journey.js" defer></script>
   <script src="js/contact.js" defer></script>
   <script src="js/footer.js" defer></script>
+  <script src="js/preloader.js" defer></script>
 </body>
 </html>

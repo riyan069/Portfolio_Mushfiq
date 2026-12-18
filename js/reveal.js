@@ -33,8 +33,14 @@
   function ready() { requestAnimationFrame(function () { root.classList.add("is-ready"); }); }
   var started = false;
   function go() { if (!started) { started = true; ready(); } }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
-  setTimeout(go, 900);
+  if (root.classList.contains("preload")) {
+    // The loader (js/preloader.js) says when the curtain opens
+    document.addEventListener("ms:loaded", go);
+    setTimeout(go, 5000);
+  } else {
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+    setTimeout(go, 900);
+  }
 
   // Reveal on scroll
   var targets = MS.$$("[data-reveal], [data-split], .mark");

@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Loader: counts to 100, then the two halves slide apart like a curtain.
+   Shown once per visit. If the script never runs it hides itself anyway.
+   ========================================================================== */
+
+.loader { display: none; }
+.preload .loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: loader-fallback 0s 5s forwards;
+}
+.preload body { overflow: hidden; }
+.loader__half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: #080914;
+  transition: transform 1s var(--ease-io);
+}
+.loader__half--top { top: 0; }
+.loader__half--bot { bottom: 0; }
+.loader__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  color: #f1f0fb;
+  transition: opacity 0.4s, transform 0.6s var(--ease);
+}
+.loader__count {
+  font: 800 clamp(4rem, 14vw, 9rem)/1 var(--font-sans);
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.loader__bar {
+  width: min(260px, 60vw);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.loader__bar i {
+  display: block;
+  height: 100%;
+  background: var(--grad);
+  transform-origin: left;
+  transform: scaleX(var(--load, 0));
+}
+.loader__name { font: 500 0.8rem var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; color: #a3a5c3; }
+
+.loader.is-open .loader__inner { opacity: 0; transform: scale(0.94); }
+.loader.is-open .loader__half--top { transform: translateY(-101%); }
+.loader.is-open .loader__half--bot { transform: translateY(101%); }
+
+@keyframes loader-fallback { to { visibility: hidden; } }
