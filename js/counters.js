@@ -13,9 +13,12 @@
     var key = el.getAttribute("data-count");
     var end = sources[key] ? sources[key]() : parseInt(key, 10) || 0;
     if (MS.reducedMotion()) { el.textContent = end; return; }
-    var start = performance.now(), dur = 1600;
+    // Start the clock on the first frame: a frame's timestamp can be older
+    // than performance.now(), which would make the count dip below zero
+    var start = null, dur = 1600;
     function frame(now) {
-      var t = Math.min(1, (now - start) / dur);
+      if (start === null) start = now;
+      var t = MS.clamp((now - start) / dur, 0, 1);
       var eased = 1 - Math.pow(1 - t, 4);
       el.textContent = Math.round(end * eased);
       if (t < 1) requestAnimationFrame(frame);
