@@ -25,11 +25,42 @@
   <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Top bar: logo, availability and theme switch -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <a class="logo" href="#home" aria-label="Golam Mushfiq Shihab, back to top">
+        <span class="logo__mark" aria-hidden="true">M</span>
+        <span class="logo__word">mushfiq<span class="logo__dot">.</span></span>
+      </a>
+
+      <div class="topbar__right">
+        <!-- EDIT: availability status -->
+        <span class="status-pill"><span class="status-pill__dot" aria-hidden="true"></span>Open to opportunities</span>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <mask id="moonMask"><rect width="24" height="24" fill="#fff"/><circle class="theme-btn__bite" cx="24" cy="4" r="9" fill="#000"/></mask>
+            <circle class="theme-btn__core" cx="12" cy="12" r="5" mask="url(#moonMask)"/>
+            <g class="theme-btn__rays">
+              <line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/>
+              <line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/>
+              <line x1="4.6" y1="4.6" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.4" y2="19.4"/>
+              <line x1="4.6" y1="19.4" x2="6.3" y2="17.7"/><line x1="17.7" y1="6.3" x2="19.4" y2="4.6"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
   <main id="main">
   </main>
+  <script src="js/utils.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/topbar.js" defer></script>
 </body>
 </html>
