@@ -5,7 +5,7 @@
   // Targets are worked out from the page itself, so they stay true when the
   // skills or projects lists change.
   var sources = {
-    skills: function () { return MS.$$(".skill-list [data-skill]").length; },
+    skills: function () { return MS.$$('.skill-list [data-skill]:not([data-cat="core"])').length; },
     projects: function () { return MS.$$(".project").length; }
   };
 
