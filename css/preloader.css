@@ -35,7 +35,8 @@
 }
 .loader__count {
   font: 800 clamp(4rem, 14vw, 9rem)/1 var(--font-sans);
-  letter-spacing: -0.06em;
+  letter-spacing: -0.04em;
+  padding: 0 0.08em;
   font-variant-numeric: tabular-nums;
   background: var(--grad);
   -webkit-background-clip: text;
