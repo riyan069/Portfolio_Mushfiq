@@ -99,13 +99,13 @@
 .theme-btn:hover { transform: rotate(20deg) scale(1.06); border-color: var(--line-strong); background: var(--card-hover); }
 .theme-btn:active { transform: scale(0.92); }
 .theme-btn svg { width: 20px; height: 20px; overflow: visible; }
-.theme-btn__core { fill: var(--text); transform-origin: center; transition: r 0.5s var(--ease), transform 0.5s var(--ease); }
-.theme-btn__bite { transition: cx 0.5s var(--ease), cy 0.5s var(--ease); }
+.theme-btn__core { fill: var(--text); transform-box: fill-box; transform-origin: center; transition: transform 0.5s var(--ease); }
+.theme-btn__bite { transition: transform 0.5s var(--ease); }
 .theme-btn__rays { stroke: var(--text); stroke-width: 2; stroke-linecap: round; transform-origin: 12px 12px; transition: transform 0.5s var(--ease), opacity 0.3s; }
 
 /* Dark theme shows a moon: bigger core, bite moves in, rays hidden */
-[data-theme="dark"] .theme-btn__core { r: 9; }
-[data-theme="dark"] .theme-btn__bite { cx: 17; cy: 7; }
+[data-theme="dark"] .theme-btn__core { transform: scale(1.75); }
+[data-theme="dark"] .theme-btn__bite { transform: translate(-7px, 3px); }
 [data-theme="dark"] .theme-btn__rays { transform: rotate(-90deg) scale(0.4); opacity: 0; }
 
 @keyframes ping {
