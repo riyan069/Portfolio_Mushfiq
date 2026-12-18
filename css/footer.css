@@ -15,19 +15,19 @@
   line-height: 0.85;
   letter-spacing: -0.07em;
   text-align: center;
+  padding-bottom: 0.08em;
   color: transparent;
-  -webkit-text-stroke: 1px var(--line-strong);
-  background: var(--grad);
-  background-size: 0% 100%;
-  background-repeat: no-repeat;
+  background:
+    var(--grad) no-repeat 0 0 / 0% 100%,
+    linear-gradient(var(--line-strong), var(--line-strong));
   -webkit-background-clip: text;
   background-clip: text;
   transition: background-size 1.2s var(--ease);
   user-select: none;
   margin-bottom: 26px;
 }
-.footer__big:hover { background-size: 100% 100%; }
-.footer__big span { color: var(--coral); -webkit-text-stroke: 0; }
+.footer__big:hover { background-size: 100% 100%, 100% 100%; }
+.footer__big span { color: var(--coral); }
 
 .footer__row {
   display: flex;
