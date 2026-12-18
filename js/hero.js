@@ -20,7 +20,7 @@
       i += 1;
       fit();
       track.style.transition = "";
-      track.style.transform = "translateY(" + (-i * 1.06) + "em)";
+      track.style.transform = "translateY(" + (-i * 1.2) + "em)";
       if (i === words.length) {
         setTimeout(function () {
           track.style.transition = "none";
