@@ -41,4 +41,14 @@
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
   Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+
+  // At the very bottom the middle band is over the footer, so mark Contact
+  var last = items[items.length - 1];
+  MS.onFrame(function () {
+    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (!atEnd) return;
+    items.forEach(function (el) { el.classList.remove("is-active"); el.removeAttribute("aria-current"); });
+    last.classList.add("is-active");
+    last.setAttribute("aria-current", "true");
+  });
 })();
