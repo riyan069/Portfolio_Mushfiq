@@ -1,0 +1,183 @@
+/* ==========================================================================
+   Components: buttons, section headings, tags, toast
+   ========================================================================== */
+
+/* Buttons ---------------------------------------------------------------
+   A light sweep crosses the button on hover, the arrow slides out and back
+   in, and a ripple spreads from where it is pressed (js/ripple.js). */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: transform 0.4s var(--ease-back), box-shadow 0.4s var(--ease), background 0.3s, border-color 0.3s, color 0.3s;
+}
+.btn:active { transform: scale(0.96); }
+
+.btn--primary {
+  color: #fff;
+  background: var(--grad);
+  background-size: 160% 100%;
+  background-position: 0% 50%;
+  box-shadow: 0 12px 34px -12px rgba(255, 111, 145, 0.75);
+}
+.btn--primary:hover {
+  transform: translateY(-3px);
+  background-position: 100% 50%;
+  box-shadow: 0 18px 44px -12px rgba(139, 108, 255, 0.8);
+}
+
+.btn--ghost {
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+}
+.btn--ghost:hover { transform: translateY(-3px); border-color: var(--text); background: var(--card-hover); }
+
+/* Light sweep */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease);
+}
+.btn:hover::before { transform: translateX(120%); }
+
+/* Arrow that leaves to the top right and comes back from the bottom left */
+.btn__arrow {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  overflow: hidden;
+}
+.btn__arrow svg {
+  position: absolute;
+  inset: 0;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.45s var(--ease);
+}
+.btn__arrow svg + svg { transform: translate(-120%, 120%); }
+.btn:hover .btn__arrow svg:first-child { transform: translate(120%, -120%); }
+.btn:hover .btn__arrow svg + svg { transform: translate(0, 0); }
+
+/* Press ripple */
+.ripple {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripple 0.7s var(--ease) forwards;
+  pointer-events: none;
+}
+.btn--ghost .ripple { background: color-mix(in srgb, var(--violet) 40%, transparent); }
+@keyframes ripple { to { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+
+/* Section heading -------------------------------------------------------- */
+.sec-head { margin-bottom: clamp(40px, 6vw, 72px); }
+.sec-head__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 6px 14px 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.sec-head__label b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--grad);
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.68rem;
+  letter-spacing: 0;
+}
+.sec-head__title {
+  font-size: clamp(2.3rem, 5.6vw, 4.4rem);
+  max-width: 16ch;
+}
+.sec-head__title .serif { font-size: 1.08em; }
+.sec-head__sub {
+  margin-top: 18px;
+  max-width: 56ch;
+  color: var(--muted);
+}
+
+/* Tags and badges -------------------------------------------------------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: var(--card);
+  transition: color 0.3s, border-color 0.3s, background 0.3s, transform 0.3s var(--ease-back);
+}
+.tag:hover { color: var(--text); border-color: var(--violet); transform: translateY(-2px); }
+
+.badge-sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 14%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--amber) 55%, transparent);
+}
+
+/* Toast ------------------------------------------------------------------ */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  z-index: 90;
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translate(-50%, 20px) scale(0.95);
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.45s var(--ease-back);
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0) scale(1); }
