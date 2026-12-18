@@ -61,3 +61,6 @@
 .marquee--b i { color: var(--coral); font-size: 0.6rem; }
 
 @keyframes marquee { to { transform: translateX(-50%); } }
+
+/* When JS drives the bands (js/marquee.js), turn off the CSS loop */
+.marquee-js .marquee__track { animation: none; will-change: transform; }
