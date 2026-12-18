@@ -71,7 +71,8 @@
   background-position: 0 88%;
   background-size: 100% 0.42em;
   border-radius: 3px;
-  padding: 0 2px;
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
   color: var(--text);
   font-weight: 700;
 }
