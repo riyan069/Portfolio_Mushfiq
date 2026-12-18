@@ -14,7 +14,7 @@
 
   var shown = 0;
   function step(t) {
-    var elapsed = t - start;
+    var elapsed = Math.max(0, t - start);
     // Run to 85 on time alone, then wait for the page before finishing
     var goal = loaded ? 100 : Math.min(85, elapsed / 14);
     shown = Math.min(100, shown + Math.max(0.6, (goal - shown) * 0.08));
