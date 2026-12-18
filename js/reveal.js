@@ -21,6 +21,11 @@
             frag.appendChild(w);
           });
           child.replaceWith(frag);
+        } else if (child.nodeType === 1 && child.classList.contains("grad-text")) {
+          // Gradient text is painted by its own box, so it reveals as one
+          // piece: splitting it would leave the words without their fill
+          child.classList.add("split-word");
+          child.style.setProperty("--i", i++);
         } else if (child.nodeType === 1) {
           walk(child);
         }
