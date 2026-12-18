@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Marquee: two endless bands that cross each other
+   Hover a band to slow it down; hover a word to light it up.
+   ========================================================================== */
+
+.marquee-zone {
+  position: relative;
+  height: clamp(170px, 22vw, 230px);
+  margin-block: clamp(-30px, -3vw, -10px) 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.marquee {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  overflow: hidden;
+  padding-block: 16px;
+  border-block: 1px solid var(--line);
+}
+.marquee--a {
+  transform: rotate(-3deg);
+  background: var(--grad);
+  color: #fff;
+  z-index: 2;
+  box-shadow: 0 24px 60px -24px rgba(255, 111, 145, 0.6);
+}
+.marquee--b {
+  transform: rotate(2.5deg);
+  background: var(--bg-2);
+  color: var(--muted);
+}
+
+.marquee__track {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee--b .marquee__track { animation-direction: reverse; animation-duration: 46s; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+
+.marquee span {
+  font-size: clamp(1.4rem, 3vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  transition: transform 0.4s var(--ease-back), color 0.3s, font-variation-settings 0.3s;
+}
+.marquee--b span { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+.marquee span:hover { transform: scale(1.12) rotate(-2deg); }
+.marquee--a span:hover { color: var(--bg); }
+.marquee--b span:hover { color: var(--coral); }
+.marquee i {
+  font-style: normal;
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+.marquee--b i { color: var(--coral); font-size: 0.6rem; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
