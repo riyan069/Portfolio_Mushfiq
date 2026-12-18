@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Contact: an outlined headline that fills with colour as it scrolls in,
+   the email with a copy button that bursts, and a floating-label form.
+   ========================================================================== */
+
+.contact { padding-bottom: clamp(60px, 8vw, 100px); }
+
+.contact__title {
+  --fill: 0; /* 0 → 1, set by js/contact.js */
+  margin: 4px 0 clamp(40px, 6vw, 70px);
+  font-size: clamp(3rem, 10vw, 8.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+.contact__title span {
+  display: block;
+  width: fit-content;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--line-strong);
+  background: var(--grad) no-repeat 0 0 / calc(var(--fill) * 100%) 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: -webkit-text-stroke-color 0.4s;
+}
+.contact__title span + span { margin-left: clamp(0px, 8vw, 120px); }
+.contact__title em {
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  padding-right: 0.08em;
+}
+/* Hover a line to flood it with colour right away */
+.contact__title span:hover { background-size: 100% 100%; transition: background-size 0.6s var(--ease); }
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+}
+.contact__lead { font-size: 1.2rem; color: var(--muted); max-width: 34ch; margin-bottom: 28px; }
+
+.mailbox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 34px;
+}
+.mailbox__link {
+  position: relative;
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  font-weight: 700;
+  word-break: break-all;
+}
+.mailbox__link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -4px;
+  height: 2px;
+  background: var(--grad);
+  transform: scaleX(0.25);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+.mailbox__link:hover::after { transform: scaleX(1); }
+.mailbox__copy {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font: 600 0.88rem var(--font-sans);
+  color: var(--text);
+  background: var(--card);
+  cursor: pointer;
+  transition: transform 0.4s var(--ease-back), border-color 0.3s, background 0.3s;
+}
+.mailbox__copy:hover { transform: translateY(-2px); border-color: var(--coral); }
+.mailbox__copy:active { transform: scale(0.94); }
+.mailbox__copy.is-done { border-color: var(--mint); color: var(--mint); }
+
+/* Symbols that burst out of the copy button */
+.burst {
+  position: fixed;
+  z-index: 95;
+  pointer-events: none;
+  font: 500 15px var(--font-mono);
+}
+
+.socials { display: flex; flex-wrap: wrap; gap: 10px; }
+.socials li:has(a[href=""]) { display: none; }
+.social {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.4s var(--ease-back);
+}
+.social::after { content: "↗"; transition: transform 0.4s var(--ease-back); }
+.social:hover { background: var(--text); color: var(--bg); border-color: var(--text); transform: translateY(-3px) rotate(-2deg); }
+.social:hover::after { transform: translate(2px, -2px); }
+
+/* Form with labels that float up */
+.form {
+  display: grid;
+  gap: 18px;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--card);
+}
+.field { position: relative; }
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 24px 16px 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.field textarea { min-height: 130px; }
+.field label {
+  position: absolute;
+  left: 17px;
+  top: 17px;
+  color: var(--dim);
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: transform 0.35s var(--ease), color 0.3s;
+}
+.field input:focus,
+.field textarea:focus { border-color: var(--violet); box-shadow: 0 0 0 4px rgba(139, 108, 255, 0.18); }
+.field input:focus + label,
+.field textarea:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:not(:placeholder-shown) + label { transform: translateY(-10px) scale(0.76); color: var(--coral); }
+.field.is-bad input,
+.field.is-bad textarea { border-color: var(--coral); animation: shake 0.4s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+
+.form__send { justify-self: start; }
+.form__plane { transition: transform 0.5s var(--ease); }
+.form__send:hover .form__plane { transform: translate(3px, -3px) rotate(-8deg); }
+.form__send.is-flying .form__plane { transform: translate(60px, -40px) rotate(-20deg); opacity: 0; transition: transform 0.7s var(--ease-io), opacity 0.5s 0.2s; }
+.form__note { font-size: 0.75rem; color: var(--dim); }
+
+@media (max-width: 860px) {
+  .contact__grid { grid-template-columns: 1fr; }
+  .contact__title span + span { margin-left: 0; }
+}
