@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="css/effects.css">
   <link rel="stylesheet" href="css/marquee.css">
   <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/skills.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -251,6 +252,78 @@
             <p class="bento__title">Daffodil International University</p>
             <p class="bento__muted">B.Sc. in Computer Science &amp; Engineering</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-head__label"><b>02</b> Skills</p>
+          <h2 class="sec-head__title" id="skills-title" data-split>The toolkit I <span class="serif grad-text">build with</span></h2>
+          <p class="sec-head__sub" data-reveal>Hover any skill to find it in orbit, or pick a group to filter the list.</p>
+        </header>
+
+        <div class="skills">
+          <!-- Orbit is built from the list below by js/skills.js -->
+          <div class="orbit" id="orbit" aria-hidden="true" data-reveal="scale">
+            <div class="orbit__ring" data-ring="1"></div>
+            <div class="orbit__ring" data-ring="2"></div>
+            <div class="orbit__ring" data-ring="3"></div>
+            <div class="orbit__core">
+              <span class="orbit__core-code">&lt;/&gt;</span>
+              <span class="orbit__core-label mono">my stack</span>
+            </div>
+          </div>
+
+          <div class="skills__panel" data-reveal style="--d:.1s">
+            <div class="tabs" role="tablist" aria-label="Skill groups">
+              <span class="tabs__pill" aria-hidden="true"></span>
+              <button class="tabs__btn is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+              <button class="tabs__btn" role="tab" aria-selected="false" data-filter="lang">Languages</button>
+              <button class="tabs__btn" role="tab" aria-selected="false" data-filter="front">Frontend</button>
+              <button class="tabs__btn" role="tab" aria-selected="false" data-filter="back">Backend</button>
+              <button class="tabs__btn" role="tab" aria-selected="false" data-filter="data">Databases</button>
+              <button class="tabs__btn" role="tab" aria-selected="false" data-filter="tools">Tools</button>
+              <button class="tabs__btn" role="tab" aria-selected="false" data-filter="core">CS core</button>
+            </div>
+
+            <!-- EDIT: skills. data-cat = group, data-ring = 1, 2 or 3 to show it in the orbit (leave out to keep it off the orbit) -->
+            <ul class="skill-list" role="tabpanel" aria-label="Skills">
+              <li data-skill data-cat="lang" data-ring="1">Java</li>
+              <li data-skill data-cat="lang" data-ring="1">Python</li>
+              <li data-skill data-cat="lang" data-ring="1">JavaScript</li>
+              <li data-skill data-cat="lang" data-ring="1">C++</li>
+              <li data-skill data-cat="lang">C</li>
+              <li data-skill data-cat="lang" data-ring="2">TypeScript</li>
+              <li data-skill data-cat="lang">SQL</li>
+              <li data-skill data-cat="front">HTML5</li>
+              <li data-skill data-cat="front">CSS3</li>
+              <li data-skill data-cat="front" data-ring="2">React</li>
+              <li data-skill data-cat="front" data-ring="3">Next.js</li>
+              <li data-skill data-cat="front" data-ring="2">Tailwind CSS</li>
+              <li data-skill data-cat="back" data-ring="2">Node.js</li>
+              <li data-skill data-cat="back">Express</li>
+              <li data-skill data-cat="back" data-ring="2">Spring Boot</li>
+              <li data-skill data-cat="back">REST APIs</li>
+              <li data-skill data-cat="data" data-ring="2">MySQL</li>
+              <li data-skill data-cat="data" data-ring="3">PostgreSQL</li>
+              <li data-skill data-cat="data" data-ring="3">MongoDB</li>
+              <li data-skill data-cat="tools" data-ring="3">Git &amp; GitHub</li>
+              <li data-skill data-cat="tools" data-ring="3">Docker</li>
+              <li data-skill data-cat="tools" data-ring="3">Linux</li>
+              <li data-skill data-cat="tools" data-ring="3">Postman</li>
+              <li data-skill data-cat="tools">VS Code</li>
+              <li data-skill data-cat="tools" data-ring="3">Figma</li>
+              <li data-skill data-cat="core">Data Structures</li>
+              <li data-skill data-cat="core">Algorithms</li>
+              <li data-skill data-cat="core">OOP</li>
+              <li data-skill data-cat="core">DBMS</li>
+              <li data-skill data-cat="core">Operating Systems</li>
+              <li data-skill data-cat="core">Computer Networks</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>

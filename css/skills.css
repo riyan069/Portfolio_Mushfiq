@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Skills: orbit of technologies and a filterable list
+   ========================================================================== */
+
+.skills {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 80px);
+}
+
+/* Orbit ------------------------------------------------------------------ */
+.orbit {
+  position: relative;
+  width: min(100%, 500px);
+  aspect-ratio: 1;
+  justify-self: center;
+}
+.orbit__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px dashed var(--line-strong);
+  border-radius: 50%;
+  translate: -50% -50%;
+  animation: rotate var(--dur) linear infinite;
+}
+.orbit__ring[data-ring="1"] { width: 42%; height: 42%; --dur: 26s; }
+.orbit__ring[data-ring="2"] { width: 70%; height: 70%; --dur: 40s; animation-direction: reverse; }
+.orbit__ring[data-ring="3"] { width: 98%; height: 98%; --dur: 56s; }
+
+.orbit__node {
+  position: absolute;
+  translate: -50% -50%;
+}
+/* Counter-rotate so the labels stay upright while the ring turns */
+.orbit__label {
+  display: block;
+  padding: 7px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--card-solid);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.6);
+  animation: rotate var(--dur) linear infinite reverse;
+  transition: scale 0.4s var(--ease-back), background 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+  pointer-events: auto;
+}
+.orbit__ring[data-ring="2"] .orbit__label { animation-direction: normal; }
+.orbit__label:hover,
+.orbit__label.is-hot {
+  scale: 1.22;
+  background: var(--grad);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 14px 34px -10px rgba(255, 111, 145, 0.8);
+}
+.orbit.is-paused .orbit__ring,
+.orbit.is-paused .orbit__label { animation-play-state: paused; }
+.orbit.is-dim .orbit__label:not(.is-hot) { opacity: 0.35; }
+
+.orbit__core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--violet) 14%, transparent), 0 0 70px -6px rgba(255, 111, 145, 0.7);
+  animation: pulse-core 3.2s ease-in-out infinite;
+}
+.orbit__core-code { font-family: var(--font-mono); font-weight: 500; font-size: clamp(1rem, 2.4vw, 1.5rem); line-height: 1; }
+.orbit__core-label { font-size: 0.6rem; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.14em; margin-top: 4px; }
+
+@keyframes pulse-core {
+  0%, 100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--violet) 14%, transparent), 0 0 60px -6px rgba(255, 111, 145, 0.6); }
+  50% { box-shadow: 0 0 0 18px color-mix(in srgb, var(--violet) 8%, transparent), 0 0 90px -2px rgba(255, 111, 145, 0.8); }
+}
+
+/* Tabs ------------------------------------------------------------------- */
+.tabs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  margin-bottom: 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  width: fit-content;
+}
+.tabs__btn {
+  position: relative;
+  z-index: 1;
+  padding: 9px 15px;
+  border-radius: 13px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.tabs__btn:hover { color: var(--text); }
+.tabs__btn.is-active { color: #fff; }
+.tabs__pill {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  border-radius: 13px;
+  background: var(--grad);
+  box-shadow: 0 8px 22px -8px rgba(255, 111, 145, 0.7);
+  transition: transform 0.5s var(--ease-back), width 0.5s var(--ease), height 0.5s var(--ease);
+}
+
+/* Skill list ------------------------------------------------------------- */
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 210px;
+  align-content: flex-start;
+}
+.skill-list li {
+  position: relative;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  font-weight: 600;
+  font-size: 0.93rem;
+  cursor: default;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.4s var(--ease-back), border-color 0.3s, color 0.3s, opacity 0.35s, scale 0.35s var(--ease);
+}
+/* Fill wipes up from the bottom on hover */
+.skill-list li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--grad);
+  transform: translateY(101%);
+  transition: transform 0.45s var(--ease);
+}
+.skill-list li:hover,
+.skill-list li.is-linked {
+  transform: translateY(-4px) rotate(-1.5deg);
+  border-color: transparent;
+  color: #fff;
+}
+.skill-list li:hover::before,
+.skill-list li.is-linked::before { transform: none; }
+.skill-list li.is-out { display: none; }
+.skill-list li.is-pop { animation: pop-in 0.5s var(--ease-back) both; animation-delay: calc(var(--i, 0) * 35ms); }
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+  .skills { grid-template-columns: 1fr; }
+  .orbit { width: min(100%, 420px); }
+}
+@media (max-width: 520px) {
+  .orbit__label { font-size: 0.68rem; padding: 5px 9px; }
+  .tabs__btn { padding: 8px 11px; font-size: 0.8rem; }
+}
