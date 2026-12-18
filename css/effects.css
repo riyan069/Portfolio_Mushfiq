@@ -81,3 +81,28 @@
 }
 .js .is-in .mark,
 .js .mark.is-in { background-size: 100% 0.42em; }
+
+/* Jelly letters (js/jelly.js) ------------------------------------------- */
+.jelly-word { display: inline-block; white-space: nowrap; }
+.jelly {
+  display: inline-block;
+  transform-origin: 50% 90%;
+  cursor: default;
+}
+.jelly.is-jelly { animation: jelly 0.9s var(--ease) both; color: var(--coral); }
+.jelly.is-wobble { animation: wobble 0.8s var(--ease) both; }
+@keyframes jelly {
+  0% { transform: scale(1, 1); }
+  18% { transform: scale(1.32, 0.7) translateY(4%); }
+  36% { transform: scale(0.78, 1.28) translateY(-14%); }
+  52% { transform: scale(1.14, 0.88); }
+  68% { transform: scale(0.94, 1.06) translateY(-3%); }
+  84% { transform: scale(1.03, 0.98); }
+  100% { transform: none; }
+}
+@keyframes wobble {
+  0% { transform: none; }
+  30% { transform: scale(1.1, 0.9) translateY(4%); }
+  60% { transform: scale(0.95, 1.07) translateY(-5%); }
+  100% { transform: none; }
+}
