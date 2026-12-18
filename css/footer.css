@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Footer: a huge wordmark that lights up letter by letter on hover,
+   and a back-to-top button whose ring shows how far down the page you are.
+   ========================================================================== */
+
+.footer {
+  position: relative;
+  padding: 40px 0 130px; /* room for the dock */
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+.footer__big {
+  font-size: clamp(4.5rem, 19vw, 17rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.07em;
+  text-align: center;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-strong);
+  background: var(--grad);
+  background-size: 0% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-size 1.2s var(--ease);
+  user-select: none;
+  margin-bottom: 26px;
+}
+.footer__big:hover { background-size: 100% 100%; }
+.footer__big span { color: var(--coral); -webkit-text-stroke: 0; }
+
+.footer__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+
+.totop {
+  --p: 0; /* 0 → 1 page progress, set by js/footer.js */
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  color: var(--text);
+  transition: transform 0.4s var(--ease-back);
+}
+.totop svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.totop circle { fill: none; stroke-width: 2.5; }
+.totop__track { stroke: var(--line); }
+.totop__ring {
+  stroke: var(--coral);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p) * 100);
+}
+.totop__arrow { font-weight: 800; transition: transform 0.4s var(--ease-back); }
+.totop:hover { transform: scale(1.1); }
+.totop:hover .totop__arrow { transform: translateY(-4px); }
+
+@media (max-width: 600px) {
+  .footer__row { flex-direction: column-reverse; text-align: center; }
+}
