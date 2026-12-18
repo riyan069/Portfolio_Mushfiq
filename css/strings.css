@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Elastic strings between sections (drawn by js/strings.js)
+   ========================================================================== */
+
+.string {
+  position: relative;
+  height: 120px;
+  margin-block: -40px;
+  width: min(100% - 2 * var(--pad), calc(var(--wrap) - 2 * var(--pad)));
+  margin-inline: auto;
+  touch-action: pan-y;
+}
+.string svg { display: block; overflow: visible; }
+.string path { filter: drop-shadow(0 0 6px rgba(255, 111, 145, 0.35)); transition: stroke-width 0.3s; }
+.string circle {
+  fill: var(--bg);
+  stroke: var(--coral);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.3s var(--ease-back), fill 0.3s;
+}
+.string.is-plucked path { stroke-width: 2.2; }
+.string.is-plucked circle { transform: scale(1.5); fill: var(--coral); }
+.string__label {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 14px);
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.3s;
+}
+.string.is-plucked .string__label { opacity: 0; }
