@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Effects: page intro, scroll reveals, marker highlights
+   Everything here only applies when JavaScript runs (html.js), so the page
+   is fully readable without it.
+   ========================================================================== */
+
+/* Page intro ------------------------------------------------------------- */
+.js .hero__line > span {
+  transform: translateY(110%) rotate(4deg);
+  transform-origin: left bottom;
+  transition: transform 1.1s var(--ease);
+}
+.js [data-intro] {
+  opacity: 0;
+  transform: translateY(26px);
+  filter: blur(8px);
+  transition: opacity 0.9s var(--ease), transform 1s var(--ease), filter 0.9s var(--ease);
+}
+.js .portrait[data-intro] {
+  transform: none;
+  filter: none;
+  clip-path: inset(100% 0 0 0 round 40px);
+  transition: opacity 0.4s, clip-path 1.4s var(--ease-io);
+}
+.js .topbar,
+.js .dock { opacity: 0; transition: opacity 0.8s var(--ease) 0.9s, transform 0.5s var(--ease); }
+
+.is-ready .hero__line > span { transform: none; }
+.is-ready .hero__line:nth-child(3) > span { transition-delay: 0.08s; }
+.is-ready .hero__line:nth-child(4) > span { transition-delay: 0.16s; }
+.is-ready [data-intro] { opacity: 1; transform: none; filter: none; }
+.is-ready .hero__hello[data-intro] { transition-delay: 0s; }
+.is-ready .hero__lead[data-intro] { transition-delay: 0.35s; }
+.is-ready .hero__cta[data-intro] { transition-delay: 0.45s; }
+.is-ready .hero__meta[data-intro] { transition-delay: 0.55s; }
+.is-ready .portrait[data-intro] { clip-path: inset(-30% -30% -30% -30% round 0px); transition-delay: 0.15s; }
+.is-ready .topbar,
+.is-ready .dock { opacity: 1; }
+
+/* Scroll reveals --------------------------------------------------------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(34px);
+  filter: blur(6px);
+  transition: opacity 0.9s var(--ease), transform 1s var(--ease), filter 0.9s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+.js [data-reveal="scale"] { transform: scale(0.94) translateY(20px); }
+.js [data-reveal="left"] { transform: translateX(-40px); }
+.js [data-reveal="right"] { transform: translateX(40px); }
+.js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
+
+/* Headings split into words that blur in one after another */
+.split-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.js [data-split] .split-word {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(0.4em);
+  transition: opacity 0.8s var(--ease), filter 0.8s var(--ease), transform 0.9s var(--ease);
+  transition-delay: calc(var(--i) * 70ms);
+}
+.js [data-split].is-in .split-word { opacity: 1; filter: none; transform: none; }
+
+/* Marker highlight drawn across key phrases */
+.mark {
+  background-image: linear-gradient(100deg, color-mix(in srgb, var(--coral) 32%, transparent), color-mix(in srgb, var(--amber) 32%, transparent));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 0.42em;
+  border-radius: 3px;
+  padding: 0 2px;
+  color: var(--text);
+  font-weight: 700;
+}
+.js .mark {
+  background-size: 0% 0.42em;
+  transition: background-size 1.1s var(--ease) 0.25s;
+}
+.js .is-in .mark,
+.js .mark.is-in { background-size: 100% 0.42em; }
