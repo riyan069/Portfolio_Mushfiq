@@ -101,6 +101,7 @@
   height: 1.06em;
   overflow: hidden;
   vertical-align: bottom;
+  transition: width 0.9s var(--ease-io);
 }
 .roller__track {
   display: flex;
@@ -109,6 +110,7 @@
 }
 .roller__track > span {
   display: block;
+  width: max-content;
   height: 1.06em;
   line-height: 1.06;
   padding-right: 0.12em;
