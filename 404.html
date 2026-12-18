@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Golam Mushfiq Shihab</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#080914">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var t = localStorage.getItem("ms-theme");
+      if (t) document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .lost {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 40px var(--pad);
+      position: relative;
+      overflow: hidden;
+    }
+    .lost::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(40% 40% at 30% 30%, rgba(139, 108, 255, 0.28), transparent 70%),
+        radial-gradient(35% 35% at 70% 70%, rgba(255, 111, 145, 0.22), transparent 70%);
+      animation: drift 14s ease-in-out infinite alternate;
+      z-index: -1;
+    }
+    @keyframes drift { to { transform: translate3d(4%, -3%, 0) rotate(8deg); } }
+    .lost__code {
+      font-size: clamp(6rem, 24vw, 16rem);
+      line-height: 0.9;
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lost__text { margin: 18px auto 32px; max-width: 40ch; color: var(--muted); font-size: 1.08rem; }
+    .lost__title { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.03em; }
+    .lost__title em { font-family: "Instrument Serif", serif; font-weight: 400; }
+    @media (prefers-reduced-motion: reduce) { .lost::before { animation: none; } }
+  </style>
+</head>
+<body>
+  <main class="lost">
+    <div>
+      <p class="lost__code" aria-hidden="true">404</p>
+      <h1 class="lost__title">This page took a <em>wrong turn.</em></h1>
+      <p class="lost__text">The link may be old, or the address has a typo. Everything else is one click away.</p>
+      <a class="btn btn--primary" href="./">Back to the portfolio</a>
+    </div>
+  </main>
+</body>
+</html>
