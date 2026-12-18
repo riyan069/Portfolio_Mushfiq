@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="css/strings.css">
   <link rel="stylesheet" href="css/work.css">
   <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/journey.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -503,6 +504,62 @@
       </div>
     </section>
 
+    <!-- ===================== JOURNEY ===================== -->
+    <div class="string" data-string aria-hidden="true"><span class="string__label">pluck me</span></div>
+
+    <section class="section" id="journey" aria-labelledby="journey-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-head__label"><b>05</b> Journey</p>
+          <h2 class="sec-head__title" id="journey-title" data-split data-jelly>The road <span class="serif grad-text">so far</span></h2>
+          <p class="sec-head__sub" data-reveal>The line draws itself as you scroll, and each stop lights up when it gets there.</p>
+        </header>
+
+        <!--
+          EDIT: the first entry is real (please confirm the years). The rest are
+          SAMPLES or GOALS so the timeline can be seen. Replace them with real
+          milestones and remove the badges.
+        -->
+        <div class="timeline" id="timeline">
+          <div class="timeline__line" aria-hidden="true"><span class="timeline__fill"></span><span class="timeline__comet"></span></div>
+          <ol class="timeline__list">
+          <li class="stop">
+            <div class="stop__card">
+              <p class="stop__when mono">2024 – Present</p>
+              <h3 class="stop__title">B.Sc. in Computer Science &amp; Engineering</h3>
+              <p class="stop__where">Daffodil International University</p>
+              <p class="stop__text">Learning the foundations: data structures, algorithms, databases, operating systems and networks.</p>
+            </div>
+          </li>
+          <li class="stop">
+            <div class="stop__card">
+              <p class="stop__when mono">2024 <span class="badge-sample">Sample</span></p>
+              <h3 class="stop__title">Wrote my first full-stack app</h3>
+              <p class="stop__where">Personal project</p>
+              <p class="stop__text">Built a small app end to end, from the database to the screen, and put it online for friends to try.</p>
+            </div>
+          </li>
+          <li class="stop">
+            <div class="stop__card">
+              <p class="stop__when mono">2025 <span class="badge-sample">Sample</span></p>
+              <h3 class="stop__title">Hackathons &amp; programming contests</h3>
+              <p class="stop__where">DIU and online</p>
+              <p class="stop__text">Teamed up under time pressure, practised problem solving and learned to ship something that works by the deadline.</p>
+            </div>
+          </li>
+          <li class="stop stop--goal">
+            <div class="stop__card">
+              <p class="stop__when mono">Next <span class="badge-sample">Goal</span></p>
+              <h3 class="stop__title">Software engineering internship</h3>
+              <p class="stop__where">Looking for the right team</p>
+              <p class="stop__text">Ready to learn from experienced engineers and help ship real features.</p>
+            </div>
+          </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -520,5 +577,6 @@
   <script src="js/codetrail.js" defer></script>
   <script src="js/strings.js" defer></script>
   <script src="js/work.js" defer></script>
+  <script src="js/journey.js" defer></script>
 </body>
 </html>
