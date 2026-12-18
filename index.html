@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/effects.css">
   <link rel="stylesheet" href="css/marquee.css">
+  <link rel="stylesheet" href="css/about.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -173,6 +174,86 @@
         </div>
       </div>
     </div>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-head__label"><b>01</b> About me</p>
+          <h2 class="sec-head__title" id="about-title" data-split>A builder who cares about <span class="serif grad-text">the details</span></h2>
+        </header>
+
+        <div class="bento">
+          <!-- EDIT: Mushfiq's own words -->
+          <article class="bento__card bento__card--bio" data-reveal>
+            <p class="bento__kicker mono">// hello world</p>
+            <p class="bento__lead">
+              I'm <span class="mark">Golam Mushfiq Shihab</span>, a software engineer in the making at the
+              Department of CSE, Daffodil International University.
+            </p>
+            <p>
+              I enjoy taking an idea from a sketch to something people can actually use: shaping the data,
+              writing <span class="mark">clean, well-tested APIs</span>, and building interfaces that feel quick and clear.
+            </p>
+            <p>
+              Outside class I sharpen my problem solving with data structures and algorithms, read about how
+              large systems are designed, and keep shipping small projects to learn something new each time.
+            </p>
+          </article>
+
+          <article class="bento__card bento__card--now" data-reveal style="--d:.08s">
+            <div class="bento__now-head">
+              <picture>
+                <source srcset="assets/img/mushfiq-avatar.webp" type="image/webp">
+                <img src="assets/img/mushfiq-avatar.jpg" alt="" width="56" height="56" loading="lazy">
+              </picture>
+              <div>
+                <p class="bento__title">Right now</p>
+                <p class="bento__muted">What I'm focused on</p>
+              </div>
+            </div>
+            <!-- EDIT: current focus -->
+            <ul class="now-list">
+              <li><span class="now-list__icon">🎓</span> Studying B.Sc. in Computer Science &amp; Engineering at DIU</li>
+              <li><span class="now-list__icon">🛠️</span> Building full-stack side projects end to end</li>
+              <li><span class="now-list__icon">📚</span> Learning system design and cloud deployment</li>
+            </ul>
+          </article>
+
+          <article class="bento__card bento__card--stat" data-reveal style="--d:.14s">
+            <p class="stat__num"><span data-count="skills">0</span><span class="grad-text">+</span></p>
+            <p class="bento__muted">Technologies in my toolkit</p>
+          </article>
+
+          <article class="bento__card bento__card--stat" data-reveal style="--d:.2s">
+            <p class="stat__num"><span data-count="projects">0</span></p>
+            <p class="bento__muted">Projects on show below</p>
+          </article>
+
+          <article class="bento__card bento__card--values" data-reveal style="--d:.06s">
+            <p class="bento__title">How I work</p>
+            <ul class="values">
+              <li><b>01</b><span><strong>Clarity first.</strong> Readable code and simple designs that the next person can pick up.</span></li>
+              <li><b>02</b><span><strong>Measure, then improve.</strong> Tests, logs and honest numbers before guesses.</span></li>
+              <li><b>03</b><span><strong>Always learning.</strong> Every project should teach me one new thing.</span></li>
+            </ul>
+          </article>
+
+          <article class="bento__card bento__card--clock" data-reveal style="--d:.12s">
+            <div class="clock-orbit" aria-hidden="true"><span></span></div>
+            <p class="bento__muted">Dhaka, Bangladesh</p>
+            <p class="clock__time" data-clock-big>--:--</p>
+            <p class="bento__muted mono">GMT+6 · local time</p>
+          </article>
+
+          <article class="bento__card bento__card--edu" data-reveal style="--d:.18s">
+            <p class="bento__muted mono">Education</p>
+            <p class="bento__title">Daffodil International University</p>
+            <p class="bento__muted">B.Sc. in Computer Science &amp; Engineering</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
   </main>
   <script src="js/utils.js" defer></script>
