@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Work: project cards that stick and stack as you scroll.
+   Each card takes its colour from --hue. The covers are drawn in CSS.
+   ========================================================================== */
+
+.stack { display: grid; gap: 28px; }
+
+.project {
+  --top: 96px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  min-height: min(540px, 76vh);
+  padding: clamp(24px, 3.4vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  background:
+    radial-gradient(120% 90% at 0% 0%, hsla(var(--hue), 90%, 65%, 0.16), transparent 60%),
+    var(--card-solid);
+  box-shadow: 0 -20px 60px -30px rgba(0, 0, 0, 0.6);
+  transform-origin: 50% 0;
+  /* --stack (0 → 1) is set by js/work.js as the next card covers this one */
+  transform: scale(calc(1 - var(--stack, 0) * 0.07));
+  filter: brightness(calc(1 - var(--stack, 0) * 0.35));
+  transition: border-color 0.4s;
+}
+.project:hover { border-color: hsla(var(--hue), 90%, 70%, 0.45); }
+[data-theme="light"] .project {
+  background:
+    radial-gradient(120% 90% at 0% 0%, hsla(var(--hue), 90%, 65%, 0.2), transparent 60%),
+    #fff;
+  box-shadow: 0 -10px 40px -24px rgba(40, 30, 80, 0.3);
+}
+
+@media (min-width: 761px) and (min-height: 640px) {
+  .project { position: sticky; top: var(--top); }
+  .project:nth-child(2) { --top: 112px; }
+  .project:nth-child(3) { --top: 128px; }
+  .project:nth-child(4) { --top: 144px; }
+  .project:nth-child(5) { --top: 160px; }
+  .stack { gap: 14vh; padding-bottom: 6vh; }
+}
+
+.project__kind {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: hsl(var(--hue), 85%, 72%);
+  margin-bottom: 14px;
+}
+[data-theme="light"] .project__kind { color: hsl(var(--hue), 60%, 42%); }
+.project__title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.project__text { color: var(--muted); max-width: 46ch; margin-bottom: 22px; }
+.project__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.project__links { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+.project__links a[href=""] { display: none; }
+.project__soon { font-size: 0.8rem; color: var(--dim); }
+.project__links:has(a:not([href=""])) .project__soon { display: none; }
+
+/* Text link with an arrow that slides out on hover */
+.link-arrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.link-arrow::after {
+  content: "↗";
+  transition: transform 0.4s var(--ease-back);
+}
+.link-arrow::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 1.2em; bottom: -3px;
+  height: 2px;
+  background: var(--grad);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease);
+}
+.link-arrow:hover::after { transform: translate(3px, -3px) rotate(8deg); }
+.link-arrow:hover::before { transform: scaleX(1); transform-origin: left; }
+
+/* Cover ----------------------------------------------------------------- */
+.cover {
+  position: relative;
+  height: 100%;
+  min-height: 300px;
+  border-radius: 22px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 8%;
+  cursor: none;
+  background:
+    radial-gradient(80% 70% at 80% 10%, hsla(var(--hue), 95%, 70%, 0.9), transparent 60%),
+    radial-gradient(70% 80% at 10% 100%, hsla(calc(var(--hue) + 50), 95%, 62%, 0.85), transparent 60%),
+    hsl(var(--hue), 55%, 18%);
+}
+.cover::after {
+  /* fine diagonal lines over the colour */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 9px);
+  pointer-events: none;
+}
+.mock {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 14px;
+  background: rgba(10, 10, 24, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  color: #e9e8f8;
+  overflow: hidden;
+  transform: translateY(0) rotate(-2deg);
+  transition: transform 0.8s var(--ease);
+}
+.project:hover .mock { transform: translateY(-6px) rotate(0deg) scale(1.03); }
+.mock__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+.mock__bar i { width: 9px; height: 9px; border-radius: 50%; background: #ff6f91; }
+.mock__bar i:nth-child(2) { background: #ffb86b; }
+.mock__bar i:nth-child(3) { background: #5ee6c4; }
+.mock__bar span { margin-left: 8px; }
+
+/* Calendar mock */
+.cal {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  padding: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+.cal b { font-weight: 500; color: rgba(255, 255, 255, 0.5); text-align: center; }
+.cal span { height: 34px; border-radius: 7px; background: rgba(255, 255, 255, 0.04); display: grid; place-items: center; }
+.cal .on { background: hsla(262, 90%, 70%, 0.3); color: #fff; }
+.cal .alt { background: hsla(200, 90%, 65%, 0.28); }
+.cal .hot { background: #ff6f91; animation: blink 1.6s ease-in-out infinite; }
+@keyframes blink { 50% { box-shadow: 0 0 0 4px rgba(255, 111, 145, 0.35); } }
+
+/* Code mock */
+.code {
+  margin: 0;
+  padding: 16px 18px 20px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 1.1vw, 0.82rem);
+  line-height: 1.7;
+  white-space: pre;
+}
+.code .k { color: #ffb86b; }
+.code .p { color: #b9a8ff; }
+.code .s { color: #5ee6c4; }
+.code .v { color: #ff9cb4; }
+.caret { display: inline-block; width: 7px; height: 1em; margin-left: 2px; vertical-align: -2px; background: #fff; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+
+/* Sorting bars mock (filled by js/work.js) */
+.bars { display: flex; align-items: flex-end; gap: 5px; height: 170px; padding: 16px; }
+.bars span {
+  flex: 1;
+  height: var(--h);
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, #ffb86b, #ff6f91);
+  transition: height 0.5s var(--ease);
+}
+.bars span.is-cmp { background: #fff; }
+
+/* Kanban mock */
+.kanban { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; }
+.kanban div { display: grid; gap: 7px; align-content: start; }
+.kanban b { font-family: var(--font-mono); font-weight: 500; font-size: 0.62rem; color: rgba(255, 255, 255, 0.55); }
+.kanban span { height: 30px; border-radius: 7px; background: rgba(255, 255, 255, 0.1); }
+.kanban span.w2 { height: 44px; background: hsla(165, 80%, 60%, 0.25); }
+.kanban span.move { background: #5ee6c4; animation: hop 3.2s var(--ease-io) infinite; }
+@keyframes hop {
+  0%, 30% { transform: translate(0, 0) rotate(0); }
+  45% { transform: translate(50%, -14px) rotate(4deg); }
+  60%, 100% { transform: translate(108%, 0) rotate(0); }
+}
+
+/* "Preview" bubble that follows the pointer over a cover */
+.cover__view {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border-radius: 50%;
+  background: var(--grad);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  pointer-events: none;
+  transform: translate(var(--vx, 0px), var(--vy, 0px));
+  scale: 0;
+  transition: scale 0.4s var(--ease-back);
+  box-shadow: 0 16px 40px -10px rgba(255, 111, 145, 0.7);
+}
+.cover.is-hover .cover__view { scale: 1; }
+/* Touch screens and keyboards: no bubble, a normal pointer instead */
+@media (hover: none) { .cover { cursor: auto; } .cover__view { display: none; } }
+
+@media (max-width: 760px) {
+  .project { grid-template-columns: 1fr; min-height: 0; }
+  .cover { min-height: 240px; order: -1; }
+  .bars { height: 130px; }
+}

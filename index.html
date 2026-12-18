@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="css/about.css">
   <link rel="stylesheet" href="css/skills.css">
   <link rel="stylesheet" href="css/strings.css">
+  <link rel="stylesheet" href="css/work.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -321,7 +322,140 @@
       </div>
     </section>
 
+    <!-- ===================== WORK ===================== -->
+    <div class="string" data-string aria-hidden="true"><span class="string__label">pluck me</span></div>
+
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-head__label"><b>03</b> Work</p>
+          <h2 class="sec-head__title" id="work-title" data-split data-jelly>Things I've <span class="serif grad-text">built</span></h2>
+          <p class="sec-head__sub" data-reveal>Scroll and the cards stack up. Hover a preview to send a ripple through it.</p>
+        </header>
+
+        <!--
+          EDIT: these four projects are SAMPLES so the layout can be seen.
+          Replace each one with a real project: title, text, tags, and the
+          two links (leave href="" empty to hide a link). Delete the
+          <span class="badge-sample"> once a project is real.
+        -->
+        <div class="stack">
+
+          <article class="project" style="--hue: 262">
+            <div class="project__body">
+              <p class="project__kind mono">Web app · 2025 <span class="badge-sample">Sample</span></p>
+              <h3 class="project__title">CampusFlow</h3>
+              <p class="project__text">A class routine and notice board for university students. Each section sees its own schedule, gets alerts when a class moves, and can save notes per course.</p>
+              <ul class="project__tags">
+                <li class="tag">React</li><li class="tag">Node.js</li><li class="tag">MongoDB</li><li class="tag">PWA</li>
+              </ul>
+              <p class="project__links">
+                <a class="link-arrow" href="" target="_blank" rel="noopener">Live demo</a>
+                <a class="link-arrow" href="" target="_blank" rel="noopener">Source code</a>
+                <span class="project__soon mono">Links coming soon</span>
+              </p>
+            </div>
+            <div class="cover" data-cover aria-hidden="true">
+              <div class="mock mock--cal">
+                <div class="mock__bar"><i></i><i></i><i></i><span>routine.app</span></div>
+                <div class="cal">
+                  <b>Sun</b><b>Mon</b><b>Tue</b><b>Wed</b><b>Thu</b>
+                  <span class="on">CSE311</span><span></span><span class="on alt">MAT211</span><span></span><span class="on">CSE313</span>
+                  <span></span><span class="on alt">CSE315</span><span></span><span class="on">LAB</span><span></span>
+                  <span class="on">CSE312</span><span></span><span class="on hot">Moved</span><span></span><span class="on alt">ENG</span>
+                </div>
+              </div>
+              <span class="cover__view">Preview</span>
+            </div>
+          </article>
+
+          <article class="project" style="--hue: 340">
+            <div class="project__body">
+              <p class="project__kind mono">REST API · 2025 <span class="badge-sample">Sample</span></p>
+              <h3 class="project__title">ShopSense API</h3>
+              <p class="project__text">The backend for an online shop: products, carts, orders and sign-in with tokens. Every route is documented and covered by tests.</p>
+              <ul class="project__tags">
+                <li class="tag">Java</li><li class="tag">Spring Boot</li><li class="tag">MySQL</li><li class="tag">JWT</li>
+              </ul>
+              <p class="project__links">
+                <a class="link-arrow" href="" target="_blank" rel="noopener">API docs</a>
+                <a class="link-arrow" href="" target="_blank" rel="noopener">Source code</a>
+                <span class="project__soon mono">Links coming soon</span>
+              </p>
+            </div>
+            <div class="cover" data-cover aria-hidden="true">
+              <div class="mock mock--code">
+                <div class="mock__bar"><i></i><i></i><i></i><span>POST /api/orders</span></div>
+<pre class="code"><span class="k">{</span>
+  <span class="p">"status"</span>: <span class="s">201</span>,
+  <span class="p">"order"</span>: <span class="k">{</span>
+    <span class="p">"id"</span>: <span class="v">"ord_8f2c"</span>,
+    <span class="p">"items"</span>: <span class="s">3</span>,
+    <span class="p">"total"</span>: <span class="v">"৳ 2,450"</span>
+  <span class="k">}</span>
+<span class="k">}</span><span class="caret"></span></pre>
+              </div>
+              <span class="cover__view">Preview</span>
+            </div>
+          </article>
+
+          <article class="project" style="--hue: 32">
+            <div class="project__body">
+              <p class="project__kind mono">Visualizer · 2024 <span class="badge-sample">Sample</span></p>
+              <h3 class="project__title">AlgoVisual</h3>
+              <p class="project__text">Watch sorting and path-finding algorithms work step by step. Change the speed, the input size and compare two algorithms side by side.</p>
+              <ul class="project__tags">
+                <li class="tag">JavaScript</li><li class="tag">Canvas</li><li class="tag">Algorithms</li>
+              </ul>
+              <p class="project__links">
+                <a class="link-arrow" href="" target="_blank" rel="noopener">Live demo</a>
+                <a class="link-arrow" href="" target="_blank" rel="noopener">Source code</a>
+                <span class="project__soon mono">Links coming soon</span>
+              </p>
+            </div>
+            <div class="cover" data-cover aria-hidden="true">
+              <div class="mock mock--bars">
+                <div class="mock__bar"><i></i><i></i><i></i><span>bubble sort · step 42</span></div>
+                <div class="bars" data-bars></div>
+              </div>
+              <span class="cover__view">Preview</span>
+            </div>
+          </article>
+
+          <article class="project" style="--hue: 165">
+            <div class="project__body">
+              <p class="project__kind mono">Real-time app · 2024 <span class="badge-sample">Sample</span></p>
+              <h3 class="project__title">TaskPulse</h3>
+              <p class="project__text">A team task board that updates live for everyone. Drag a card and your teammates see it move the same second.</p>
+              <ul class="project__tags">
+                <li class="tag">Express</li><li class="tag">Socket.io</li><li class="tag">PostgreSQL</li>
+              </ul>
+              <p class="project__links">
+                <a class="link-arrow" href="" target="_blank" rel="noopener">Live demo</a>
+                <a class="link-arrow" href="" target="_blank" rel="noopener">Source code</a>
+                <span class="project__soon mono">Links coming soon</span>
+              </p>
+            </div>
+            <div class="cover" data-cover aria-hidden="true">
+              <div class="mock mock--kanban">
+                <div class="mock__bar"><i></i><i></i><i></i><span>board · 3 online</span></div>
+                <div class="kanban">
+                  <div><b>To do</b><span></span><span class="w2"></span><span></span></div>
+                  <div><b>Doing</b><span class="move"></span><span class="w2"></span></div>
+                  <div><b>Done</b><span></span><span></span><span class="w2"></span><span></span></div>
+                </div>
+              </div>
+              <span class="cover__view">Preview</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="js/utils.js" defer></script>
   <script src="js/theme.js" defer></script>
   <script src="js/topbar.js" defer></script>
@@ -335,5 +469,6 @@
   <script src="js/jelly.js" defer></script>
   <script src="js/codetrail.js" defer></script>
   <script src="js/strings.js" defer></script>
+  <script src="js/work.js" defer></script>
 </body>
 </html>
